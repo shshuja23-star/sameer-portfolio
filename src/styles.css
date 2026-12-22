@@ -759,3 +759,31 @@ a:focus-visible, .btn:focus-visible, .social-icon-btn:focus-visible {
   .timeline-item, .stats-bar, .ticker, .section, .site-footer,
   .float-chip, .social-icon-btn, .btn-filter { transition: none !important; }
 }
+
+/* Responsive only (tablet/mobile, below desktop): keep overflow hidden so
+   nothing shows or scrolls sideways. Desktop layout unchanged. */
+@media (max-width: 1023px) {
+  html, body, #root { overflow-x: hidden; max-width: 100%; }
+}
+
+/* Responsive menu bar (tablet/mobile only, below desktop):
+   hamburger button opens/closes the nav links. Desktop unchanged. */
+.menu-toggle { display: none; }
+@media (max-width: 1023px) {
+  .site-header { flex-wrap: wrap; gap: 12px; }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex: none; margin-left: auto;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: transparent; color: var(--gold); cursor: pointer;
+    font-size: 1.05rem; line-height: 1;
+  }
+  .menu-toggle:hover, .menu-toggle:focus-visible { border-color: var(--gold); background: var(--surface); }
+  .site-nav { display: none; }
+  .site-nav.open {
+    display: flex; order: 4; width: 100%; margin-left: 0;
+    flex-direction: column; flex-wrap: nowrap; gap: 4px;
+    padding: 8px 0 4px; border-top: 1px solid var(--border);
+  }
+  .site-nav.open a { width: 100%; height: 40px; padding: 0 14px; }
+}

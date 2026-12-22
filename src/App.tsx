@@ -339,6 +339,7 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [filter, setFilter] = useState('All');
   const [downloading, setDownloading] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -402,9 +403,23 @@ export default function App() {
         <a className="brand" href="#top">
           Sameer<span>Saleem</span>
         </a>
-        <nav className="site-nav" aria-label="Sections">
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+        >
+          <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
+        </button>
+        <nav
+          id="site-nav"
+          className={`site-nav${menuOpen ? ' open' : ''}`}
+          aria-label="Sections"
+        >
           {NAV.map((item) => (
-            <a key={item.href} href={item.href}>
+            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
               {item.label}
             </a>
           ))}
@@ -686,7 +701,7 @@ export default function App() {
         {/* Contact */}
         <section id="contact" className="section contact reveal">
           <p className="eyebrow">Contact</p>
-          <h2>Let’s make content that sells</h2>
+          <h2>Have a project in mind? Let’s build it together.</h2>
           <p className="section-intro">
             {profile.availability}. Based in {profile.location}.
           </p>
