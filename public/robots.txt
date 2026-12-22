@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sameerportfolio-kohl.vercel.app/sitemap.xml
